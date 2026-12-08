@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-workspace
+.git
+.studio-data
+.test-workspace-data
+artifacts
+test-results
+playwright-report
+.npm-cache
+.env
+.env.*
+*.pem
+*.key
+*.log

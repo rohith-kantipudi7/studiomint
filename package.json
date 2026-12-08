@@ -1,0 +1,42 @@
+{
+  "name": "studiomint",
+  "version": "1.0.0",
+  "description": "Studio Mint — architecture, interiors, and an interactive 3D design studio.",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run build:public && npm run build:workspace",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "npm run test:service && npm run build:workspace && npm run test:browser",
+    "catalog": "node scripts/generate-catalog.mjs",
+    "build:public": "vite build",
+    "build:workspace": "vite build --config vite.workspace.config.js",
+    "workspace": "node services/workspace/server.mjs",
+    "start:workspace": "npm run build:workspace && npm run workspace",
+    "test:service": "node --test services/workspace/server.test.mjs src/internal/project-repository.test.mjs",
+    "test:browser": "node scripts/run-browser-tests.mjs",
+    "test:engine": "node scripts/run-browser-tests.mjs --engine",
+    "test:all": "npm test && npm run test:engine"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohith-kantipudi7/studiomint.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/rohith-kantipudi7/studiomint/issues"
+  },
+  "homepage": "https://github.com/rohith-kantipudi7/studiomint#readme",
+  "dependencies": {
+    "lucide": "^1.89.0",
+    "pdfjs-dist": "^6.5.438",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.2"
+  }
+}

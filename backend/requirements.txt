@@ -1,0 +1,6 @@
+fastapi>=0.165
+uvicorn[standard]>=0.56
+pillow>=13.0
+numpy>=2.5
+pytest>=9.2
+httpx>=0.29

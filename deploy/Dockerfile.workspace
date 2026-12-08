@@ -1,0 +1,19 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ARG VITE_PUBLIC_SITE_URL
+ENV VITE_PUBLIC_SITE_URL=$VITE_PUBLIC_SITE_URL
+RUN npm run build:workspace
+
+FROM node:24-alpine
+WORKDIR /app
+ENV NODE_ENV=production STUDIO_HOST=0.0.0.0 STUDIO_PORT=5174 STUDIO_DATA_DIR=/data/workspace
+COPY --from=build /app/services/workspace ./services/workspace
+COPY --from=build /app/dist-workspace ./dist-workspace
+RUN mkdir -p /data/workspace && chown -R node:node /data
+USER node
+EXPOSE 5174
+VOLUME ["/data"]
+CMD ["node", "services/workspace/server.mjs"]
